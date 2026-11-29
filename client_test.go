@@ -19,24 +19,24 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 		if r.Header.Get("x-api-key") != "test-key" {
 			t.Errorf("x-api-key = %q", r.Header.Get("x-api-key"))
 		}
-		if r.URL.EscapedPath() != "/api/v1/lichess/cloud-eval" {
+		if r.URL.EscapedPath() != "/api/v1/lichess/broadcasts/search" {
 			t.Errorf("escaped path = %q", r.URL.EscapedPath())
 		}
-		if "fen" != "" {
-			if got := r.URL.Query().Get("fen"); got != "space & value" {
+		if "q" != "" {
+			if got := r.URL.Query().Get("q"); got != "space & value" {
 				t.Errorf("query value = %q", got)
 			}
 			if false {
-				if got := r.URL.Query().Get("fen"); got != "" {
+				if got := r.URL.Query().Get("q"); got != "" {
 					t.Errorf("array query value = %q, want %q", got, "")
 				}
-				if false && len(r.URL.Query()["fen"]) != 2 {
-					t.Errorf("array query values = %#v", r.URL.Query()["fen"])
+				if false && len(r.URL.Query()["q"]) != 2 {
+					t.Errorf("array query values = %#v", r.URL.Query()["q"])
 				}
 			}
 		}
-		if "fen" != "" && !strings.Contains(r.URL.RawQuery, "fen=space+%26+value") {
-			t.Errorf("raw query = %q, missing encoded parameter %s", r.URL.RawQuery, "fen=space+%26+value")
+		if "q" != "" && !strings.Contains(r.URL.RawQuery, "q=space+%26+value") {
+			t.Errorf("raw query = %q, missing encoded parameter %s", r.URL.RawQuery, "q=space+%26+value")
 		}
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true})
@@ -45,21 +45,21 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 	client := NewClient("test-key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "space & value", "multiPv": 1, "variant": "standard"})
+	got, err := client.Call(context.Background(), "lichess-broadcasts-search", Params{"q": "space & value", "page": 1})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.(map[string]any)["ok"] != true {
 		t.Fatalf("JSON result = %#v", got)
 	}
-	if OperationCount != 11 || len(OperationIDs()) != OperationCount {
+	if OperationCount != 60 || len(OperationIDs()) != OperationCount {
 		t.Fatalf("operation count = %d IDs=%d", OperationCount, len(OperationIDs()))
 	}
 	if _, err := client.Call(context.Background(), "unselected-operation", nil); err == nil || !strings.Contains(err.Error(), "unknown") {
 		t.Fatalf("unselected operation error = %v", err)
 	}
-	if "variant" != "" {
-		if _, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "space & value", "multiPv": 1, "variant": "__invalid_enum__"}); err == nil || !strings.Contains(err.Error(), "invalid value") {
+	if "" != "" {
+		if _, err := client.Call(context.Background(), "lichess-broadcasts-search", Params{"q": "space & value", "page": 1}); err == nil || !strings.Contains(err.Error(), "invalid value") {
 			t.Fatalf("invalid enum error = %v", err)
 		}
 	}
@@ -77,7 +77,7 @@ func TestGeneratedClientTextResponse(t *testing.T) {
 	client := NewClient("key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "space & value", "multiPv": 1, "variant": "standard", "responseType": "text"})
+	got, err := client.Call(context.Background(), "lichess-broadcasts-search", Params{"q": "space & value", "page": 1, "responseType": "text"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +95,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client := NewClient("key")
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
-		_, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "space & value", "multiPv": 1, "variant": "standard"})
+		_, err := client.Call(context.Background(), "lichess-broadcasts-search", Params{"q": "space & value", "page": 1})
 		if err == nil || !strings.Contains(err.Error(), "502") {
 			t.Fatalf("HTTP error = %v", err)
 		}
@@ -110,7 +110,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
 		client.Timeout = 10 * time.Millisecond
-		_, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "space & value", "multiPv": 1, "variant": "standard"})
+		_, err := client.Call(context.Background(), "lichess-broadcasts-search", Params{"q": "space & value", "page": 1})
 		if err == nil {
 			t.Fatal("expected request timeout")
 		}
@@ -127,7 +127,7 @@ func ExampleClient_Call() {
 	client := NewClient("your-crawlora-api-key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	result, err := client.Call(context.Background(), "lichess-cloud-eval", Params{"fen": "sample"})
+	result, err := client.Call(context.Background(), "lichess-broadcast", Params{"id": "sample"})
 	if err != nil {
 		panic(err)
 	}

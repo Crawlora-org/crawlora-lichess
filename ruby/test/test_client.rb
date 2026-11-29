@@ -15,12 +15,12 @@ class PlatformClientTest < Minitest::Test
       transport: transport
     )
 
-    result = client.request("lichess-cloud-eval", JSON.parse("{\"fen\": \"sample\"}"))
+    result = client.request("lichess-broadcasts-search", JSON.parse("{\"q\": \"sample\"}"))
     assert_equal({ "ok" => true }, result)
     assert_equal 1, calls.length
     assert_includes calls.first[0], "/lichess/"
     assert_equal ["test-key"], calls.first[1]["x-api-key"]
-    assert_equal 11, Crawlora::Lichess::Client.operation_count
+    assert_equal 60, Crawlora::Lichess::Client.operation_count
     default_client = Crawlora::Lichess::Client.new(api_key: "test-key", transport: transport)
     assert_equal "https://api.crawlora.net/api/v1", default_client.base_url
     assert_raises(Crawlora::Lichess::Errors::ClientError) do

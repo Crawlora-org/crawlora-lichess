@@ -3,8 +3,8 @@ require_relative "lib/crawlora/lichess/version"
 Gem::Specification.new do |spec|
   spec.name = "crawlora-lichess"
   spec.version = Crawlora::Lichess::VERSION
-  spec.summary = "Lichess API client for Crawlora (11 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Lichess API. Covers puzzles, tablebases, tournaments, cloud evaluations, and public event listings across 11 endpoints."
+  spec.summary = "Lichess API client for Crawlora (60 endpoints)"
+  spec.description = "Ruby client for Crawlora's hosted Lichess API. Covers puzzles, tablebases, tournaments, cloud evaluations, and public event listings across 60 endpoints."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

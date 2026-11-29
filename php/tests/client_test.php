@@ -13,7 +13,7 @@ $client = new Crawlora\Lichess\Client(
     baseUrl: 'https://api.example.test/api/v1',
     transport: $transport,
 );
-$result = $client->request("lichess-cloud-eval", ['fen' => 'sample']);
+$result = $client->request("lichess-broadcasts-search", ['q' => 'sample']);
 if ($result !== ['ok' => true]) {
     throw new RuntimeException('Expected the mocked JSON response.');
 }
@@ -23,7 +23,7 @@ if (count($calls) !== 1 || !str_contains($calls[0][0], '/lichess/')) {
 if (!in_array('x-api-key: test-key', $calls[0][1], true)) {
     throw new RuntimeException('The API key header was not sent.');
 }
-if ($client->operationCount() !== 11) {
+if ($client->operationCount() !== 60) {
     throw new RuntimeException('The operation count did not match the generated contract.');
 }
 $defaultClient = new Crawlora\Lichess\Client(
@@ -35,7 +35,7 @@ $defaultClient = new Crawlora\Lichess\Client(
         return ['status' => 200, 'content_type' => 'application/json', 'body' => '{"ok":true}'];
     },
 );
-$defaultClient->request("lichess-cloud-eval", ['fen' => 'sample']);
+$defaultClient->request("lichess-broadcasts-search", ['q' => 'sample']);
 try {
     $client->request('unlisted-operation');
     throw new RuntimeException('An unlisted operation was accepted.');

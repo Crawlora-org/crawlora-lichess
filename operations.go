@@ -29,21 +29,70 @@ type operationDefinition struct {
 }
 
 var operations = map[string]operationDefinition{
-	"lichess-cloud-eval":    operationDefinition{Method: "GET", Path: "/lichess/cloud-eval", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "multiPv", In: "query", Type: "integer"}, parameterDefinition{Name: "variant", In: "query", Type: "string", Enum: []string{"standard", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck", "fromPosition"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-enums":         operationDefinition{Method: "GET", Path: "/lichess/enums", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle":        operationDefinition{Method: "GET", Path: "/lichess/puzzle", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle-batch":  operationDefinition{Method: "GET", Path: "/lichess/puzzle/batch", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "difficulty", In: "query", Type: "string", Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "color", In: "query", Type: "string", Enum: []string{"white", "black"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle-daily":  operationDefinition{Method: "GET", Path: "/lichess/puzzle/daily", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle-many":   operationDefinition{Method: "GET", Path: "/lichess/puzzle/many", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle-next":   operationDefinition{Method: "GET", Path: "/lichess/puzzle/next", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", Type: "string"}, parameterDefinition{Name: "difficulty", In: "query", Type: "string", Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "color", In: "query", Type: "string", Enum: []string{"white", "black"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-puzzle-themes": operationDefinition{Method: "GET", Path: "/lichess/puzzle/themes", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-simuls":        operationDefinition{Method: "GET", Path: "/lichess/simuls", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-tablebase":     operationDefinition{Method: "GET", Path: "/lichess/tablebase", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "variant", In: "query", Type: "string", Required: true, Enum: []string{"standard", "atomic", "antichess"}}, parameterDefinition{Name: "fen", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "dtc", In: "query", Type: "string", Enum: []string{"never", "auxiliary", "always"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"lichess-version":       operationDefinition{Method: "GET", Path: "/lichess/version", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast":                operationDefinition{Method: "GET", Path: "/lichess/broadcast", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-pgn":            operationDefinition{Method: "GET", Path: "/lichess/broadcast/pgn", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "comments", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-player":         operationDefinition{Method: "GET", Path: "/lichess/broadcast/player", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "playerId", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-players":        operationDefinition{Method: "GET", Path: "/lichess/broadcast/players", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-round":          operationDefinition{Method: "GET", Path: "/lichess/broadcast/round", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-round-pgn":      operationDefinition{Method: "GET", Path: "/lichess/broadcast/round/pgn", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "comments", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcast-teams":          operationDefinition{Method: "GET", Path: "/lichess/broadcast/teams", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts":               operationDefinition{Method: "GET", Path: "/lichess/broadcasts", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "live", In: "query", Type: "boolean"}, parameterDefinition{Name: "html", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts-by-user":       operationDefinition{Method: "GET", Path: "/lichess/broadcasts/by-user", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts-search":        operationDefinition{Method: "GET", Path: "/lichess/broadcasts/search", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-broadcasts-top":           operationDefinition{Method: "GET", Path: "/lichess/broadcasts/top", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-cloud-eval":               operationDefinition{Method: "GET", Path: "/lichess/cloud-eval", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "multiPv", In: "query", Type: "integer"}, parameterDefinition{Name: "variant", In: "query", Type: "string", Enum: []string{"standard", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck", "fromPosition"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-crosstable":               operationDefinition{Method: "GET", Path: "/lichess/crosstable", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "user1", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "user2", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-enums":                    operationDefinition{Method: "GET", Path: "/lichess/enums", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-player":              operationDefinition{Method: "GET", Path: "/lichess/fide/player", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "integer", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-ratings":             operationDefinition{Method: "GET", Path: "/lichess/fide/ratings", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "integer", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-fide-search":              operationDefinition{Method: "GET", Path: "/lichess/fide/search", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-game":                     operationDefinition{Method: "GET", Path: "/lichess/game", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "evals", In: "query", Type: "boolean"}, parameterDefinition{Name: "accuracy", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}, parameterDefinition{Name: "division", In: "query", Type: "boolean"}, parameterDefinition{Name: "literate", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-leaderboard":              operationDefinition{Method: "GET", Path: "/lichess/leaderboard", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "perfType", In: "query", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}, parameterDefinition{Name: "nb", In: "query", Type: "integer", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-leaderboards":             operationDefinition{Method: "GET", Path: "/lichess/leaderboards", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-opening-masters":          operationDefinition{Method: "GET", Path: "/lichess/opening-explorer/masters", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "fen", In: "query", Type: "string"}, parameterDefinition{Name: "play", In: "query", Type: "string"}, parameterDefinition{Name: "since", In: "query", Type: "string"}, parameterDefinition{Name: "until", In: "query", Type: "string"}, parameterDefinition{Name: "moves", In: "query", Type: "integer"}, parameterDefinition{Name: "topGames", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-player-autocomplete":      operationDefinition{Method: "GET", Path: "/lichess/player/autocomplete", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "term", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "object", In: "query", Type: "boolean"}, parameterDefinition{Name: "names", In: "query", Type: "boolean"}, parameterDefinition{Name: "team", In: "query", Type: "string"}, parameterDefinition{Name: "tour", In: "query", Type: "string"}, parameterDefinition{Name: "swiss", In: "query", Type: "string"}, parameterDefinition{Name: "teacher", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle":                   operationDefinition{Method: "GET", Path: "/lichess/puzzle", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle-batch":             operationDefinition{Method: "GET", Path: "/lichess/puzzle/batch", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "difficulty", In: "query", Type: "string", Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "color", In: "query", Type: "string", Enum: []string{"white", "black"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle-daily":             operationDefinition{Method: "GET", Path: "/lichess/puzzle/daily", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle-many":              operationDefinition{Method: "GET", Path: "/lichess/puzzle/many", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle-next":              operationDefinition{Method: "GET", Path: "/lichess/puzzle/next", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "angle", In: "query", Type: "string"}, parameterDefinition{Name: "difficulty", In: "query", Type: "string", Enum: []string{"easiest", "easier", "normal", "harder", "hardest"}}, parameterDefinition{Name: "color", In: "query", Type: "string", Enum: []string{"white", "black"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-puzzle-themes":            operationDefinition{Method: "GET", Path: "/lichess/puzzle/themes", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-simuls":                   operationDefinition{Method: "GET", Path: "/lichess/simuls", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-streamers":                operationDefinition{Method: "GET", Path: "/lichess/streamers", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-studies":                  operationDefinition{Method: "GET", Path: "/lichess/studies", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "topics", In: "query", Type: "boolean"}, parameterDefinition{Name: "max", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-study-chapter-pgn":        operationDefinition{Method: "GET", Path: "/lichess/study/chapter/pgn", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "studyId", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "chapterId", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "comments", In: "query", Type: "boolean"}, parameterDefinition{Name: "variations", In: "query", Type: "boolean"}, parameterDefinition{Name: "orientation", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-study-pgn":                operationDefinition{Method: "GET", Path: "/lichess/study/pgn", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "studyId", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "comments", In: "query", Type: "boolean"}, parameterDefinition{Name: "variations", In: "query", Type: "boolean"}, parameterDefinition{Name: "orientation", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss":                    operationDefinition{Method: "GET", Path: "/lichess/swiss", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-games":              operationDefinition{Method: "GET", Path: "/lichess/swiss/games", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "player", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "evals", In: "query", Type: "boolean"}, parameterDefinition{Name: "accuracy", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}, parameterDefinition{Name: "division", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-results":            operationDefinition{Method: "GET", Path: "/lichess/swiss/results", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-swiss-trf":                operationDefinition{Method: "GET", Path: "/lichess/swiss/trf", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tablebase":                operationDefinition{Method: "GET", Path: "/lichess/tablebase", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "variant", In: "query", Type: "string", Required: true, Enum: []string{"standard", "atomic", "antichess"}}, parameterDefinition{Name: "fen", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "dtc", In: "query", Type: "string", Enum: []string{"never", "auxiliary", "always"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team":                     operationDefinition{Method: "GET", Path: "/lichess/team", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team-arena":               operationDefinition{Method: "GET", Path: "/lichess/team/arena", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "max", In: "query", Type: "integer"}, parameterDefinition{Name: "status", In: "query", Type: "string", Enum: []string{"created", "started", "finished"}}, parameterDefinition{Name: "createdBy", In: "query", Type: "string"}, parameterDefinition{Name: "name", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-team-swiss":               operationDefinition{Method: "GET", Path: "/lichess/team/swiss", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "teamId", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "max", In: "query", Type: "integer"}, parameterDefinition{Name: "status", In: "query", Type: "string", Enum: []string{"created", "started", "finished"}}, parameterDefinition{Name: "createdBy", In: "query", Type: "string"}, parameterDefinition{Name: "name", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-teams":                    operationDefinition{Method: "GET", Path: "/lichess/teams", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-teams-search":             operationDefinition{Method: "GET", Path: "/lichess/teams/search", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "q", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournament":               operationDefinition{Method: "GET", Path: "/lichess/tournament", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournament-games":         operationDefinition{Method: "GET", Path: "/lichess/tournament/games", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "player", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "evals", In: "query", Type: "boolean"}, parameterDefinition{Name: "accuracy", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}, parameterDefinition{Name: "division", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournament-results":       operationDefinition{Method: "GET", Path: "/lichess/tournament/results", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "sheet", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournament-teams":         operationDefinition{Method: "GET", Path: "/lichess/tournament/teams", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "id", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tournaments":              operationDefinition{Method: "GET", Path: "/lichess/tournaments", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tv-channels":              operationDefinition{Method: "GET", Path: "/lichess/tv/channels", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-tv-games":                 operationDefinition{Method: "GET", Path: "/lichess/tv/games", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "channel", In: "query", Type: "string", Required: true, Enum: []string{"best", "bot", "blitz", "racingKings", "ultraBullet", "bullet", "classical", "threeCheck", "antichess", "computer", "horde", "rapid", "atomic", "crazyhouse", "chess960", "kingOfTheHill"}}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user":                     operationDefinition{Method: "GET", Path: "/lichess/user", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "trophies", In: "query", Type: "boolean"}, parameterDefinition{Name: "profile", In: "query", Type: "boolean"}, parameterDefinition{Name: "rank", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-activity":            operationDefinition{Method: "GET", Path: "/lichess/user/activity", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-current-game":        operationDefinition{Method: "GET", Path: "/lichess/user/current-game", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "evals", In: "query", Type: "boolean"}, parameterDefinition{Name: "accuracy", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}, parameterDefinition{Name: "division", In: "query", Type: "boolean"}, parameterDefinition{Name: "literate", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-games":               operationDefinition{Method: "GET", Path: "/lichess/user/games", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "max", In: "query", Type: "integer"}, parameterDefinition{Name: "since", In: "query", Type: "integer"}, parameterDefinition{Name: "until", In: "query", Type: "integer"}, parameterDefinition{Name: "vs", In: "query", Type: "string"}, parameterDefinition{Name: "rated", In: "query", Type: "boolean"}, parameterDefinition{Name: "perfType", In: "query", Type: "string", Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "correspondence", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}, parameterDefinition{Name: "color", In: "query", Type: "string", Enum: []string{"white", "black"}}, parameterDefinition{Name: "analysed", In: "query", Type: "boolean"}, parameterDefinition{Name: "moves", In: "query", Type: "boolean"}, parameterDefinition{Name: "pgnInJson", In: "query", Type: "boolean"}, parameterDefinition{Name: "tags", In: "query", Type: "boolean"}, parameterDefinition{Name: "clocks", In: "query", Type: "boolean"}, parameterDefinition{Name: "evals", In: "query", Type: "boolean"}, parameterDefinition{Name: "accuracy", In: "query", Type: "boolean"}, parameterDefinition{Name: "opening", In: "query", Type: "boolean"}, parameterDefinition{Name: "division", In: "query", Type: "boolean"}, parameterDefinition{Name: "ongoing", In: "query", Type: "boolean"}, parameterDefinition{Name: "finished", In: "query", Type: "boolean"}, parameterDefinition{Name: "literate", In: "query", Type: "boolean"}, parameterDefinition{Name: "lastFen", In: "query", Type: "boolean"}, parameterDefinition{Name: "sort", In: "query", Type: "string", Enum: []string{"dateAsc", "dateDesc"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-perf":                operationDefinition{Method: "GET", Path: "/lichess/user/perf", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "perf", In: "query", Type: "string", Required: true, Enum: []string{"ultraBullet", "bullet", "blitz", "rapid", "classical", "correspondence", "chess960", "crazyhouse", "antichess", "atomic", "horde", "kingOfTheHill", "racingKings", "threeCheck"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-rating-history":      operationDefinition{Method: "GET", Path: "/lichess/user/rating-history", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-tournaments-created": operationDefinition{Method: "GET", Path: "/lichess/user/tournaments/created", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "status", In: "query", Type: "string", Enum: []string{"created", "started", "finished"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-user-tournaments-played":  operationDefinition{Method: "GET", Path: "/lichess/user/tournaments/played", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "nb", In: "query", Type: "integer"}, parameterDefinition{Name: "performance", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-users-status":             operationDefinition{Method: "GET", Path: "/lichess/users/status", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "ids", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "withSignal", In: "query", Type: "boolean"}, parameterDefinition{Name: "withGameIds", In: "query", Type: "boolean"}, parameterDefinition{Name: "withGameMetas", In: "query", Type: "boolean"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"lichess-version":                  operationDefinition{Method: "GET", Path: "/lichess/version", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 }
 
 // OperationCount reports how many selected-platform operations this module exposes.
-const OperationCount = 11
+const OperationCount = 60
 
 // OperationIDs returns the selected operation IDs in stable sorted order.
 func OperationIDs() []string {
@@ -55,14 +104,114 @@ func OperationIDs() []string {
 	return ids
 }
 
+// Broadcast calls the lichess-broadcast operation.
+func (c *Client) Broadcast(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast", params)
+}
+
+// BroadcastPgn calls the lichess-broadcast-pgn operation.
+func (c *Client) BroadcastPgn(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-pgn", params)
+}
+
+// BroadcastPlayer calls the lichess-broadcast-player operation.
+func (c *Client) BroadcastPlayer(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-player", params)
+}
+
+// BroadcastPlayers calls the lichess-broadcast-players operation.
+func (c *Client) BroadcastPlayers(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-players", params)
+}
+
+// BroadcastRound calls the lichess-broadcast-round operation.
+func (c *Client) BroadcastRound(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-round", params)
+}
+
+// BroadcastRoundPgn calls the lichess-broadcast-round-pgn operation.
+func (c *Client) BroadcastRoundPgn(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-round-pgn", params)
+}
+
+// BroadcastTeams calls the lichess-broadcast-teams operation.
+func (c *Client) BroadcastTeams(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcast-teams", params)
+}
+
+// Broadcasts calls the lichess-broadcasts operation.
+func (c *Client) Broadcasts(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcasts", params)
+}
+
+// BroadcastsByUser calls the lichess-broadcasts-by-user operation.
+func (c *Client) BroadcastsByUser(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcasts-by-user", params)
+}
+
+// BroadcastsSearch calls the lichess-broadcasts-search operation.
+func (c *Client) BroadcastsSearch(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcasts-search", params)
+}
+
+// BroadcastsTop calls the lichess-broadcasts-top operation.
+func (c *Client) BroadcastsTop(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-broadcasts-top", params)
+}
+
 // CloudEval calls the lichess-cloud-eval operation.
 func (c *Client) CloudEval(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "lichess-cloud-eval", params)
 }
 
+// Crosstable calls the lichess-crosstable operation.
+func (c *Client) Crosstable(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-crosstable", params)
+}
+
 // Enums calls the lichess-enums operation.
 func (c *Client) Enums(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "lichess-enums", params)
+}
+
+// FidePlayer calls the lichess-fide-player operation.
+func (c *Client) FidePlayer(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-fide-player", params)
+}
+
+// FideRatings calls the lichess-fide-ratings operation.
+func (c *Client) FideRatings(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-fide-ratings", params)
+}
+
+// FideSearch calls the lichess-fide-search operation.
+func (c *Client) FideSearch(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-fide-search", params)
+}
+
+// Game calls the lichess-game operation.
+func (c *Client) Game(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-game", params)
+}
+
+// Leaderboard calls the lichess-leaderboard operation.
+func (c *Client) Leaderboard(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-leaderboard", params)
+}
+
+// Leaderboards calls the lichess-leaderboards operation.
+func (c *Client) Leaderboards(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-leaderboards", params)
+}
+
+// OpeningMasters calls the lichess-opening-masters operation.
+func (c *Client) OpeningMasters(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-opening-masters", params)
+}
+
+// PlayerAutocomplete calls the lichess-player-autocomplete operation.
+func (c *Client) PlayerAutocomplete(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-player-autocomplete", params)
 }
 
 // Puzzle calls the lichess-puzzle operation.
@@ -100,9 +249,154 @@ func (c *Client) Simuls(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "lichess-simuls", params)
 }
 
+// Streamers calls the lichess-streamers operation.
+func (c *Client) Streamers(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-streamers", params)
+}
+
+// Studies calls the lichess-studies operation.
+func (c *Client) Studies(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-studies", params)
+}
+
+// StudyChapterPgn calls the lichess-study-chapter-pgn operation.
+func (c *Client) StudyChapterPgn(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-study-chapter-pgn", params)
+}
+
+// StudyPgn calls the lichess-study-pgn operation.
+func (c *Client) StudyPgn(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-study-pgn", params)
+}
+
+// Swiss calls the lichess-swiss operation.
+func (c *Client) Swiss(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-swiss", params)
+}
+
+// SwissGames calls the lichess-swiss-games operation.
+func (c *Client) SwissGames(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-swiss-games", params)
+}
+
+// SwissResults calls the lichess-swiss-results operation.
+func (c *Client) SwissResults(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-swiss-results", params)
+}
+
+// SwissTrf calls the lichess-swiss-trf operation.
+func (c *Client) SwissTrf(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-swiss-trf", params)
+}
+
 // Tablebase calls the lichess-tablebase operation.
 func (c *Client) Tablebase(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "lichess-tablebase", params)
+}
+
+// Team calls the lichess-team operation.
+func (c *Client) Team(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-team", params)
+}
+
+// TeamArena calls the lichess-team-arena operation.
+func (c *Client) TeamArena(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-team-arena", params)
+}
+
+// TeamSwiss calls the lichess-team-swiss operation.
+func (c *Client) TeamSwiss(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-team-swiss", params)
+}
+
+// Teams calls the lichess-teams operation.
+func (c *Client) Teams(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-teams", params)
+}
+
+// TeamsSearch calls the lichess-teams-search operation.
+func (c *Client) TeamsSearch(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-teams-search", params)
+}
+
+// Tournament calls the lichess-tournament operation.
+func (c *Client) Tournament(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tournament", params)
+}
+
+// TournamentGames calls the lichess-tournament-games operation.
+func (c *Client) TournamentGames(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tournament-games", params)
+}
+
+// TournamentResults calls the lichess-tournament-results operation.
+func (c *Client) TournamentResults(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tournament-results", params)
+}
+
+// TournamentTeams calls the lichess-tournament-teams operation.
+func (c *Client) TournamentTeams(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tournament-teams", params)
+}
+
+// Tournaments calls the lichess-tournaments operation.
+func (c *Client) Tournaments(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tournaments", params)
+}
+
+// TvChannels calls the lichess-tv-channels operation.
+func (c *Client) TvChannels(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tv-channels", params)
+}
+
+// TvGames calls the lichess-tv-games operation.
+func (c *Client) TvGames(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-tv-games", params)
+}
+
+// User calls the lichess-user operation.
+func (c *Client) User(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user", params)
+}
+
+// UserActivity calls the lichess-user-activity operation.
+func (c *Client) UserActivity(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-activity", params)
+}
+
+// UserCurrentGame calls the lichess-user-current-game operation.
+func (c *Client) UserCurrentGame(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-current-game", params)
+}
+
+// UserGames calls the lichess-user-games operation.
+func (c *Client) UserGames(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-games", params)
+}
+
+// UserPerf calls the lichess-user-perf operation.
+func (c *Client) UserPerf(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-perf", params)
+}
+
+// UserRatingHistory calls the lichess-user-rating-history operation.
+func (c *Client) UserRatingHistory(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-rating-history", params)
+}
+
+// UserTournamentsCreated calls the lichess-user-tournaments-created operation.
+func (c *Client) UserTournamentsCreated(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-tournaments-created", params)
+}
+
+// UserTournamentsPlayed calls the lichess-user-tournaments-played operation.
+func (c *Client) UserTournamentsPlayed(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-user-tournaments-played", params)
+}
+
+// UsersStatus calls the lichess-users-status operation.
+func (c *Client) UsersStatus(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "lichess-users-status", params)
 }
 
 // Version calls the lichess-version operation.

@@ -24,15 +24,105 @@ export interface ModelLichessResponse {
   "source_url"?: string;
 }
 
+export interface ModelLichessTextResponse {
+  "lines"?: number;
+  "source_url"?: string;
+  "text"?: string;
+}
+
+export interface ModelLichessPgnresponse {
+  "games"?: number;
+  "pgn"?: string;
+  "source_url"?: string;
+}
+
 export interface ModelLichessEnumsResponse {
   "cloud_evaluation_default_variant"?: string;
   "cloud_evaluation_variants"?: Array<string>;
+  "leaderboard_perf_types"?: Array<string>;
   "puzzle_angle"?: string;
   "puzzle_batch_sizes"?: { "default"?: number; "maximum"?: number; "minimum"?: number };
   "puzzle_colors"?: Array<string>;
   "puzzle_difficulties"?: Array<string>;
+  "ranges"?: Record<string, ModelLichessEnumRange>;
   "standard_dtc"?: Array<string>;
+  "swiss_statuses"?: Array<string>;
   "tablebase_variants"?: Array<string>;
+  "tournament_statuses"?: Array<string>;
+  "tv_channels"?: Array<string>;
+  "user_game_colors"?: Array<string>;
+  "user_game_sorts"?: Array<string>;
+  "user_perf_types"?: Array<string>;
+}
+
+export interface ModelLichessEnumRange {
+  "default"?: number;
+  "maximum"?: number;
+  "minimum"?: number;
+}
+
+export type LichessBroadcastResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastParams {
+  "id": string;
+}
+
+export type LichessBroadcastPgnResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessPgnresponse }>;
+export interface LichessBroadcastPgnParams {
+  "id": string;
+  "clocks"?: boolean;
+  "comments"?: boolean;
+}
+
+export type LichessBroadcastPlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastPlayerParams {
+  "id": string;
+  "playerId": string;
+}
+
+export type LichessBroadcastPlayersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastPlayersParams {
+  "id": string;
+}
+
+export type LichessBroadcastRoundResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastRoundParams {
+  "id": string;
+}
+
+export type LichessBroadcastRoundPgnResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessPgnresponse }>;
+export interface LichessBroadcastRoundPgnParams {
+  "id": string;
+  "clocks"?: boolean;
+  "comments"?: boolean;
+}
+
+export type LichessBroadcastTeamsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastTeamsParams {
+  "id": string;
+}
+
+export type LichessBroadcastsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsParams {
+  "nb"?: number;
+  "live"?: boolean;
+  "html"?: boolean;
+}
+
+export type LichessBroadcastsByUserResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsByUserParams {
+  "username": string;
+  "page"?: number;
+}
+
+export type LichessBroadcastsSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsSearchParams {
+  "q": string;
+  "page"?: number;
+}
+
+export type LichessBroadcastsTopResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsTopParams {
+  "page"?: number;
 }
 
 export type LichessCloudEvalResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
@@ -42,8 +132,74 @@ export interface LichessCloudEvalParams {
   "variant"?: "standard" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck" | "fromPosition";
 }
 
+export type LichessCrosstableResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessCrosstableParams {
+  "user1": string;
+  "user2": string;
+}
+
 export type LichessEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessEnumsResponse }>;
 export interface LichessEnumsParams {
+}
+
+export type LichessFidePlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessFidePlayerParams {
+  "id": number;
+}
+
+export type LichessFideRatingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessFideRatingsParams {
+  "id": number;
+}
+
+export type LichessFideSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessFideSearchParams {
+  "q": string;
+}
+
+export type LichessGameResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessGameParams {
+  "id": string;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "evals"?: boolean;
+  "accuracy"?: boolean;
+  "opening"?: boolean;
+  "division"?: boolean;
+  "literate"?: boolean;
+}
+
+export type LichessLeaderboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessLeaderboardParams {
+  "perfType": "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
+  "nb": number;
+}
+
+export type LichessLeaderboardsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessLeaderboardsParams {
+}
+
+export type LichessOpeningMastersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessOpeningMastersParams {
+  "fen"?: string;
+  "play"?: string;
+  "since"?: string;
+  "until"?: string;
+  "moves"?: number;
+  "topGames"?: number;
+}
+
+export type LichessPlayerAutocompleteResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessPlayerAutocompleteParams {
+  "term": string;
+  "object"?: boolean;
+  "names"?: boolean;
+  "team"?: string;
+  "tour"?: string;
+  "swiss"?: string;
+  "teacher"?: boolean;
 }
 
 export type LichessPuzzleResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
@@ -83,6 +239,66 @@ export type LichessSimulsResponse = CrawloraResponse<ModelAppResponse & { "data"
 export interface LichessSimulsParams {
 }
 
+export type LichessStreamersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessStreamersParams {
+}
+
+export type LichessStudiesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessStudiesParams {
+  "username": string;
+  "topics"?: boolean;
+  "max"?: number;
+}
+
+export type LichessStudyChapterPgnResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessPgnresponse }>;
+export interface LichessStudyChapterPgnParams {
+  "studyId": string;
+  "chapterId": string;
+  "clocks"?: boolean;
+  "comments"?: boolean;
+  "variations"?: boolean;
+  "orientation"?: boolean;
+}
+
+export type LichessStudyPgnResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessPgnresponse }>;
+export interface LichessStudyPgnParams {
+  "studyId": string;
+  "clocks"?: boolean;
+  "comments"?: boolean;
+  "variations"?: boolean;
+  "orientation"?: boolean;
+}
+
+export type LichessSwissResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessSwissParams {
+  "id": string;
+}
+
+export type LichessSwissGamesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessSwissGamesParams {
+  "id": string;
+  "player": string;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "evals"?: boolean;
+  "accuracy"?: boolean;
+  "opening"?: boolean;
+  "division"?: boolean;
+}
+
+export type LichessSwissResultsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessSwissResultsParams {
+  "id": string;
+  "nb"?: number;
+}
+
+export type LichessSwissTrfResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessTextResponse }>;
+export interface LichessSwissTrfParams {
+  "id": string;
+}
+
 export type LichessTablebaseResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
 export interface LichessTablebaseParams {
   "variant": "standard" | "atomic" | "antichess";
@@ -90,13 +306,204 @@ export interface LichessTablebaseParams {
   "dtc"?: "never" | "auxiliary" | "always";
 }
 
+export type LichessTeamResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamParams {
+  "teamId": string;
+}
+
+export type LichessTeamArenaResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamArenaParams {
+  "teamId": string;
+  "max"?: number;
+  "status"?: "created" | "started" | "finished";
+  "createdBy"?: string;
+  "name"?: string;
+}
+
+export type LichessTeamSwissResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamSwissParams {
+  "teamId": string;
+  "max"?: number;
+  "status"?: "created" | "started" | "finished";
+  "createdBy"?: string;
+  "name"?: string;
+}
+
+export type LichessTeamsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamsParams {
+  "page"?: number;
+}
+
+export type LichessTeamsSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamsSearchParams {
+  "q": string;
+  "page"?: number;
+}
+
+export type LichessTournamentResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentParams {
+  "id": string;
+  "page"?: number;
+}
+
+export type LichessTournamentGamesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentGamesParams {
+  "id": string;
+  "player": string;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "evals"?: boolean;
+  "accuracy"?: boolean;
+  "opening"?: boolean;
+  "division"?: boolean;
+}
+
+export type LichessTournamentResultsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentResultsParams {
+  "id": string;
+  "nb"?: number;
+  "sheet"?: boolean;
+}
+
+export type LichessTournamentTeamsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentTeamsParams {
+  "id": string;
+}
+
+export type LichessTournamentsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentsParams {
+}
+
+export type LichessTvChannelsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTvChannelsParams {
+}
+
+export type LichessTvGamesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTvGamesParams {
+  "channel": "best" | "bot" | "blitz" | "racingKings" | "ultraBullet" | "bullet" | "classical" | "threeCheck" | "antichess" | "computer" | "horde" | "rapid" | "atomic" | "crazyhouse" | "chess960" | "kingOfTheHill";
+  "nb"?: number;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "opening"?: boolean;
+}
+
+export type LichessUserResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserParams {
+  "username": string;
+  "trophies"?: boolean;
+  "profile"?: boolean;
+  "rank"?: boolean;
+}
+
+export type LichessUserActivityResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserActivityParams {
+  "username": string;
+}
+
+export type LichessUserCurrentGameResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserCurrentGameParams {
+  "username": string;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "evals"?: boolean;
+  "accuracy"?: boolean;
+  "opening"?: boolean;
+  "division"?: boolean;
+  "literate"?: boolean;
+}
+
+export type LichessUserGamesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserGamesParams {
+  "username": string;
+  "max"?: number;
+  "since"?: number;
+  "until"?: number;
+  "vs"?: string;
+  "rated"?: boolean;
+  "perfType"?: "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "correspondence" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
+  "color"?: "white" | "black";
+  "analysed"?: boolean;
+  "moves"?: boolean;
+  "pgnInJson"?: boolean;
+  "tags"?: boolean;
+  "clocks"?: boolean;
+  "evals"?: boolean;
+  "accuracy"?: boolean;
+  "opening"?: boolean;
+  "division"?: boolean;
+  "ongoing"?: boolean;
+  "finished"?: boolean;
+  "literate"?: boolean;
+  "lastFen"?: boolean;
+  "sort"?: "dateAsc" | "dateDesc";
+}
+
+export type LichessUserPerfResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserPerfParams {
+  "username": string;
+  "perf": "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "correspondence" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
+}
+
+export type LichessUserRatingHistoryResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserRatingHistoryParams {
+  "username": string;
+}
+
+export type LichessUserTournamentsCreatedResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserTournamentsCreatedParams {
+  "username": string;
+  "nb"?: number;
+  "status"?: "created" | "started" | "finished";
+}
+
+export type LichessUserTournamentsPlayedResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserTournamentsPlayedParams {
+  "username": string;
+  "nb"?: number;
+  "performance"?: boolean;
+}
+
+export type LichessUsersStatusResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUsersStatusParams {
+  "ids": string;
+  "withSignal"?: boolean;
+  "withGameIds"?: boolean;
+  "withGameMetas"?: boolean;
+}
+
 export type LichessVersionResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessServerVersionResponse }>;
 export interface LichessVersionParams {
 }
 
 export interface LichessService {
+  broadcast<T = LichessBroadcastResponse>(params: LichessBroadcastParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastPgn<T = LichessBroadcastPgnResponse>(params: LichessBroadcastPgnParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastPlayer<T = LichessBroadcastPlayerResponse>(params: LichessBroadcastPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastPlayers<T = LichessBroadcastPlayersResponse>(params: LichessBroadcastPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastRound<T = LichessBroadcastRoundResponse>(params: LichessBroadcastRoundParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastRoundPgn<T = LichessBroadcastRoundPgnResponse>(params: LichessBroadcastRoundPgnParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastTeams<T = LichessBroadcastTeamsResponse>(params: LichessBroadcastTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcasts<T = LichessBroadcastsResponse>(params?: LichessBroadcastsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastsByUser<T = LichessBroadcastsByUserResponse>(params: LichessBroadcastsByUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastsSearch<T = LichessBroadcastsSearchResponse>(params: LichessBroadcastsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastsTop<T = LichessBroadcastsTopResponse>(params?: LichessBroadcastsTopParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   cloudEval<T = LichessCloudEvalResponse>(params: LichessCloudEvalParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crosstable<T = LichessCrosstableResponse>(params: LichessCrosstableParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = LichessEnumsResponse>(params?: LichessEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fidePlayer<T = LichessFidePlayerResponse>(params: LichessFidePlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fideRatings<T = LichessFideRatingsResponse>(params: LichessFideRatingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fideSearch<T = LichessFideSearchResponse>(params: LichessFideSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  game<T = LichessGameResponse>(params: LichessGameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboard<T = LichessLeaderboardResponse>(params: LichessLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboards<T = LichessLeaderboardsResponse>(params?: LichessLeaderboardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  openingMasters<T = LichessOpeningMastersResponse>(params?: LichessOpeningMastersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerAutocomplete<T = LichessPlayerAutocompleteResponse>(params: LichessPlayerAutocompleteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzle<T = LichessPuzzleResponse>(params: LichessPuzzleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleBatch<T = LichessPuzzleBatchResponse>(params: LichessPuzzleBatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleDaily<T = LichessPuzzleDailyResponse>(params?: LichessPuzzleDailyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -104,7 +511,36 @@ export interface LichessService {
   puzzleNext<T = LichessPuzzleNextResponse>(params?: LichessPuzzleNextParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleThemes<T = LichessPuzzleThemesResponse>(params?: LichessPuzzleThemesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   simuls<T = LichessSimulsResponse>(params?: LichessSimulsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  streamers<T = LichessStreamersResponse>(params?: LichessStreamersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  studies<T = LichessStudiesResponse>(params: LichessStudiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  studyChapterPgn<T = LichessStudyChapterPgnResponse>(params: LichessStudyChapterPgnParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  studyPgn<T = LichessStudyPgnResponse>(params: LichessStudyPgnParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  swiss<T = LichessSwissResponse>(params: LichessSwissParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  swissGames<T = LichessSwissGamesResponse>(params: LichessSwissGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  swissResults<T = LichessSwissResultsResponse>(params: LichessSwissResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  swissTrf<T = LichessSwissTrfResponse>(params: LichessSwissTrfParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tablebase<T = LichessTablebaseResponse>(params: LichessTablebaseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  team<T = LichessTeamResponse>(params: LichessTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamArena<T = LichessTeamArenaResponse>(params: LichessTeamArenaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamSwiss<T = LichessTeamSwissResponse>(params: LichessTeamSwissParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teams<T = LichessTeamsResponse>(params?: LichessTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamsSearch<T = LichessTeamsSearchResponse>(params: LichessTeamsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournament<T = LichessTournamentResponse>(params: LichessTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentGames<T = LichessTournamentGamesResponse>(params: LichessTournamentGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentResults<T = LichessTournamentResultsResponse>(params: LichessTournamentResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentTeams<T = LichessTournamentTeamsResponse>(params: LichessTournamentTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournaments<T = LichessTournamentsResponse>(params?: LichessTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tvChannels<T = LichessTvChannelsResponse>(params?: LichessTvChannelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tvGames<T = LichessTvGamesResponse>(params: LichessTvGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = LichessUserResponse>(params: LichessUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userActivity<T = LichessUserActivityResponse>(params: LichessUserActivityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userCurrentGame<T = LichessUserCurrentGameResponse>(params: LichessUserCurrentGameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userGames<T = LichessUserGamesResponse>(params: LichessUserGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userPerf<T = LichessUserPerfResponse>(params: LichessUserPerfParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userRatingHistory<T = LichessUserRatingHistoryResponse>(params: LichessUserRatingHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userTournamentsCreated<T = LichessUserTournamentsCreatedResponse>(params: LichessUserTournamentsCreatedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userTournamentsPlayed<T = LichessUserTournamentsPlayedResponse>(params: LichessUserTournamentsPlayedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  usersStatus<T = LichessUsersStatusResponse>(params: LichessUsersStatusParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   version<T = LichessVersionResponse>(params?: LichessVersionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -113,8 +549,28 @@ export interface CrawloraGeneratedGroups {
 }
 
 export interface OperationParamsMap {
+  "lichess-broadcast": LichessBroadcastParams;
+  "lichess-broadcast-pgn": LichessBroadcastPgnParams;
+  "lichess-broadcast-player": LichessBroadcastPlayerParams;
+  "lichess-broadcast-players": LichessBroadcastPlayersParams;
+  "lichess-broadcast-round": LichessBroadcastRoundParams;
+  "lichess-broadcast-round-pgn": LichessBroadcastRoundPgnParams;
+  "lichess-broadcast-teams": LichessBroadcastTeamsParams;
+  "lichess-broadcasts": LichessBroadcastsParams;
+  "lichess-broadcasts-by-user": LichessBroadcastsByUserParams;
+  "lichess-broadcasts-search": LichessBroadcastsSearchParams;
+  "lichess-broadcasts-top": LichessBroadcastsTopParams;
   "lichess-cloud-eval": LichessCloudEvalParams;
+  "lichess-crosstable": LichessCrosstableParams;
   "lichess-enums": LichessEnumsParams;
+  "lichess-fide-player": LichessFidePlayerParams;
+  "lichess-fide-ratings": LichessFideRatingsParams;
+  "lichess-fide-search": LichessFideSearchParams;
+  "lichess-game": LichessGameParams;
+  "lichess-leaderboard": LichessLeaderboardParams;
+  "lichess-leaderboards": LichessLeaderboardsParams;
+  "lichess-opening-masters": LichessOpeningMastersParams;
+  "lichess-player-autocomplete": LichessPlayerAutocompleteParams;
   "lichess-puzzle": LichessPuzzleParams;
   "lichess-puzzle-batch": LichessPuzzleBatchParams;
   "lichess-puzzle-daily": LichessPuzzleDailyParams;
@@ -122,13 +578,62 @@ export interface OperationParamsMap {
   "lichess-puzzle-next": LichessPuzzleNextParams;
   "lichess-puzzle-themes": LichessPuzzleThemesParams;
   "lichess-simuls": LichessSimulsParams;
+  "lichess-streamers": LichessStreamersParams;
+  "lichess-studies": LichessStudiesParams;
+  "lichess-study-chapter-pgn": LichessStudyChapterPgnParams;
+  "lichess-study-pgn": LichessStudyPgnParams;
+  "lichess-swiss": LichessSwissParams;
+  "lichess-swiss-games": LichessSwissGamesParams;
+  "lichess-swiss-results": LichessSwissResultsParams;
+  "lichess-swiss-trf": LichessSwissTrfParams;
   "lichess-tablebase": LichessTablebaseParams;
+  "lichess-team": LichessTeamParams;
+  "lichess-team-arena": LichessTeamArenaParams;
+  "lichess-team-swiss": LichessTeamSwissParams;
+  "lichess-teams": LichessTeamsParams;
+  "lichess-teams-search": LichessTeamsSearchParams;
+  "lichess-tournament": LichessTournamentParams;
+  "lichess-tournament-games": LichessTournamentGamesParams;
+  "lichess-tournament-results": LichessTournamentResultsParams;
+  "lichess-tournament-teams": LichessTournamentTeamsParams;
+  "lichess-tournaments": LichessTournamentsParams;
+  "lichess-tv-channels": LichessTvChannelsParams;
+  "lichess-tv-games": LichessTvGamesParams;
+  "lichess-user": LichessUserParams;
+  "lichess-user-activity": LichessUserActivityParams;
+  "lichess-user-current-game": LichessUserCurrentGameParams;
+  "lichess-user-games": LichessUserGamesParams;
+  "lichess-user-perf": LichessUserPerfParams;
+  "lichess-user-rating-history": LichessUserRatingHistoryParams;
+  "lichess-user-tournaments-created": LichessUserTournamentsCreatedParams;
+  "lichess-user-tournaments-played": LichessUserTournamentsPlayedParams;
+  "lichess-users-status": LichessUsersStatusParams;
   "lichess-version": LichessVersionParams;
 }
 
 export interface OperationResponseMap {
+  "lichess-broadcast": LichessBroadcastResponse;
+  "lichess-broadcast-pgn": LichessBroadcastPgnResponse;
+  "lichess-broadcast-player": LichessBroadcastPlayerResponse;
+  "lichess-broadcast-players": LichessBroadcastPlayersResponse;
+  "lichess-broadcast-round": LichessBroadcastRoundResponse;
+  "lichess-broadcast-round-pgn": LichessBroadcastRoundPgnResponse;
+  "lichess-broadcast-teams": LichessBroadcastTeamsResponse;
+  "lichess-broadcasts": LichessBroadcastsResponse;
+  "lichess-broadcasts-by-user": LichessBroadcastsByUserResponse;
+  "lichess-broadcasts-search": LichessBroadcastsSearchResponse;
+  "lichess-broadcasts-top": LichessBroadcastsTopResponse;
   "lichess-cloud-eval": LichessCloudEvalResponse;
+  "lichess-crosstable": LichessCrosstableResponse;
   "lichess-enums": LichessEnumsResponse;
+  "lichess-fide-player": LichessFidePlayerResponse;
+  "lichess-fide-ratings": LichessFideRatingsResponse;
+  "lichess-fide-search": LichessFideSearchResponse;
+  "lichess-game": LichessGameResponse;
+  "lichess-leaderboard": LichessLeaderboardResponse;
+  "lichess-leaderboards": LichessLeaderboardsResponse;
+  "lichess-opening-masters": LichessOpeningMastersResponse;
+  "lichess-player-autocomplete": LichessPlayerAutocompleteResponse;
   "lichess-puzzle": LichessPuzzleResponse;
   "lichess-puzzle-batch": LichessPuzzleBatchResponse;
   "lichess-puzzle-daily": LichessPuzzleDailyResponse;
@@ -136,13 +641,62 @@ export interface OperationResponseMap {
   "lichess-puzzle-next": LichessPuzzleNextResponse;
   "lichess-puzzle-themes": LichessPuzzleThemesResponse;
   "lichess-simuls": LichessSimulsResponse;
+  "lichess-streamers": LichessStreamersResponse;
+  "lichess-studies": LichessStudiesResponse;
+  "lichess-study-chapter-pgn": LichessStudyChapterPgnResponse;
+  "lichess-study-pgn": LichessStudyPgnResponse;
+  "lichess-swiss": LichessSwissResponse;
+  "lichess-swiss-games": LichessSwissGamesResponse;
+  "lichess-swiss-results": LichessSwissResultsResponse;
+  "lichess-swiss-trf": LichessSwissTrfResponse;
   "lichess-tablebase": LichessTablebaseResponse;
+  "lichess-team": LichessTeamResponse;
+  "lichess-team-arena": LichessTeamArenaResponse;
+  "lichess-team-swiss": LichessTeamSwissResponse;
+  "lichess-teams": LichessTeamsResponse;
+  "lichess-teams-search": LichessTeamsSearchResponse;
+  "lichess-tournament": LichessTournamentResponse;
+  "lichess-tournament-games": LichessTournamentGamesResponse;
+  "lichess-tournament-results": LichessTournamentResultsResponse;
+  "lichess-tournament-teams": LichessTournamentTeamsResponse;
+  "lichess-tournaments": LichessTournamentsResponse;
+  "lichess-tv-channels": LichessTvChannelsResponse;
+  "lichess-tv-games": LichessTvGamesResponse;
+  "lichess-user": LichessUserResponse;
+  "lichess-user-activity": LichessUserActivityResponse;
+  "lichess-user-current-game": LichessUserCurrentGameResponse;
+  "lichess-user-games": LichessUserGamesResponse;
+  "lichess-user-perf": LichessUserPerfResponse;
+  "lichess-user-rating-history": LichessUserRatingHistoryResponse;
+  "lichess-user-tournaments-created": LichessUserTournamentsCreatedResponse;
+  "lichess-user-tournaments-played": LichessUserTournamentsPlayedResponse;
+  "lichess-users-status": LichessUsersStatusResponse;
   "lichess-version": LichessVersionResponse;
 }
 
 export interface OperationRequiredParamsMap {
+  "lichess-broadcast": true;
+  "lichess-broadcast-pgn": true;
+  "lichess-broadcast-player": true;
+  "lichess-broadcast-players": true;
+  "lichess-broadcast-round": true;
+  "lichess-broadcast-round-pgn": true;
+  "lichess-broadcast-teams": true;
+  "lichess-broadcasts": false;
+  "lichess-broadcasts-by-user": true;
+  "lichess-broadcasts-search": true;
+  "lichess-broadcasts-top": false;
   "lichess-cloud-eval": true;
+  "lichess-crosstable": true;
   "lichess-enums": false;
+  "lichess-fide-player": true;
+  "lichess-fide-ratings": true;
+  "lichess-fide-search": true;
+  "lichess-game": true;
+  "lichess-leaderboard": true;
+  "lichess-leaderboards": false;
+  "lichess-opening-masters": false;
+  "lichess-player-autocomplete": true;
   "lichess-puzzle": true;
   "lichess-puzzle-batch": true;
   "lichess-puzzle-daily": false;
@@ -150,7 +704,36 @@ export interface OperationRequiredParamsMap {
   "lichess-puzzle-next": false;
   "lichess-puzzle-themes": false;
   "lichess-simuls": false;
+  "lichess-streamers": false;
+  "lichess-studies": true;
+  "lichess-study-chapter-pgn": true;
+  "lichess-study-pgn": true;
+  "lichess-swiss": true;
+  "lichess-swiss-games": true;
+  "lichess-swiss-results": true;
+  "lichess-swiss-trf": true;
   "lichess-tablebase": true;
+  "lichess-team": true;
+  "lichess-team-arena": true;
+  "lichess-team-swiss": true;
+  "lichess-teams": false;
+  "lichess-teams-search": true;
+  "lichess-tournament": true;
+  "lichess-tournament-games": true;
+  "lichess-tournament-results": true;
+  "lichess-tournament-teams": true;
+  "lichess-tournaments": false;
+  "lichess-tv-channels": false;
+  "lichess-tv-games": true;
+  "lichess-user": true;
+  "lichess-user-activity": true;
+  "lichess-user-current-game": true;
+  "lichess-user-games": true;
+  "lichess-user-perf": true;
+  "lichess-user-rating-history": true;
+  "lichess-user-tournaments-created": true;
+  "lichess-user-tournaments-played": true;
+  "lichess-users-status": true;
   "lichess-version": false;
 }
 
@@ -162,8 +745,28 @@ export type OperationRequestArgs<I extends OperationId> =
     : [params?: OperationParamsMap[I], options?: import('./index.js').CrawloraRequestOptions];
 
 export type OperationIdLiteral =
+  | "lichess-broadcast"
+  | "lichess-broadcast-pgn"
+  | "lichess-broadcast-player"
+  | "lichess-broadcast-players"
+  | "lichess-broadcast-round"
+  | "lichess-broadcast-round-pgn"
+  | "lichess-broadcast-teams"
+  | "lichess-broadcasts"
+  | "lichess-broadcasts-by-user"
+  | "lichess-broadcasts-search"
+  | "lichess-broadcasts-top"
   | "lichess-cloud-eval"
+  | "lichess-crosstable"
   | "lichess-enums"
+  | "lichess-fide-player"
+  | "lichess-fide-ratings"
+  | "lichess-fide-search"
+  | "lichess-game"
+  | "lichess-leaderboard"
+  | "lichess-leaderboards"
+  | "lichess-opening-masters"
+  | "lichess-player-autocomplete"
   | "lichess-puzzle"
   | "lichess-puzzle-batch"
   | "lichess-puzzle-daily"
@@ -171,12 +774,61 @@ export type OperationIdLiteral =
   | "lichess-puzzle-next"
   | "lichess-puzzle-themes"
   | "lichess-simuls"
+  | "lichess-streamers"
+  | "lichess-studies"
+  | "lichess-study-chapter-pgn"
+  | "lichess-study-pgn"
+  | "lichess-swiss"
+  | "lichess-swiss-games"
+  | "lichess-swiss-results"
+  | "lichess-swiss-trf"
   | "lichess-tablebase"
+  | "lichess-team"
+  | "lichess-team-arena"
+  | "lichess-team-swiss"
+  | "lichess-teams"
+  | "lichess-teams-search"
+  | "lichess-tournament"
+  | "lichess-tournament-games"
+  | "lichess-tournament-results"
+  | "lichess-tournament-teams"
+  | "lichess-tournaments"
+  | "lichess-tv-channels"
+  | "lichess-tv-games"
+  | "lichess-user"
+  | "lichess-user-activity"
+  | "lichess-user-current-game"
+  | "lichess-user-games"
+  | "lichess-user-perf"
+  | "lichess-user-rating-history"
+  | "lichess-user-tournaments-created"
+  | "lichess-user-tournaments-played"
+  | "lichess-users-status"
   | "lichess-version";
 
 export declare const OperationIds: Readonly<{
+  LichessBroadcast: "lichess-broadcast";
+  LichessBroadcastPgn: "lichess-broadcast-pgn";
+  LichessBroadcastPlayer: "lichess-broadcast-player";
+  LichessBroadcastPlayers: "lichess-broadcast-players";
+  LichessBroadcastRound: "lichess-broadcast-round";
+  LichessBroadcastRoundPgn: "lichess-broadcast-round-pgn";
+  LichessBroadcastTeams: "lichess-broadcast-teams";
+  LichessBroadcasts: "lichess-broadcasts";
+  LichessBroadcastsByUser: "lichess-broadcasts-by-user";
+  LichessBroadcastsSearch: "lichess-broadcasts-search";
+  LichessBroadcastsTop: "lichess-broadcasts-top";
   LichessCloudEval: "lichess-cloud-eval";
+  LichessCrosstable: "lichess-crosstable";
   LichessEnums: "lichess-enums";
+  LichessFidePlayer: "lichess-fide-player";
+  LichessFideRatings: "lichess-fide-ratings";
+  LichessFideSearch: "lichess-fide-search";
+  LichessGame: "lichess-game";
+  LichessLeaderboard: "lichess-leaderboard";
+  LichessLeaderboards: "lichess-leaderboards";
+  LichessOpeningMasters: "lichess-opening-masters";
+  LichessPlayerAutocomplete: "lichess-player-autocomplete";
   LichessPuzzle: "lichess-puzzle";
   LichessPuzzleBatch: "lichess-puzzle-batch";
   LichessPuzzleDaily: "lichess-puzzle-daily";
@@ -184,6 +836,35 @@ export declare const OperationIds: Readonly<{
   LichessPuzzleNext: "lichess-puzzle-next";
   LichessPuzzleThemes: "lichess-puzzle-themes";
   LichessSimuls: "lichess-simuls";
+  LichessStreamers: "lichess-streamers";
+  LichessStudies: "lichess-studies";
+  LichessStudyChapterPgn: "lichess-study-chapter-pgn";
+  LichessStudyPgn: "lichess-study-pgn";
+  LichessSwiss: "lichess-swiss";
+  LichessSwissGames: "lichess-swiss-games";
+  LichessSwissResults: "lichess-swiss-results";
+  LichessSwissTrf: "lichess-swiss-trf";
   LichessTablebase: "lichess-tablebase";
+  LichessTeam: "lichess-team";
+  LichessTeamArena: "lichess-team-arena";
+  LichessTeamSwiss: "lichess-team-swiss";
+  LichessTeams: "lichess-teams";
+  LichessTeamsSearch: "lichess-teams-search";
+  LichessTournament: "lichess-tournament";
+  LichessTournamentGames: "lichess-tournament-games";
+  LichessTournamentResults: "lichess-tournament-results";
+  LichessTournamentTeams: "lichess-tournament-teams";
+  LichessTournaments: "lichess-tournaments";
+  LichessTvChannels: "lichess-tv-channels";
+  LichessTvGames: "lichess-tv-games";
+  LichessUser: "lichess-user";
+  LichessUserActivity: "lichess-user-activity";
+  LichessUserCurrentGame: "lichess-user-current-game";
+  LichessUserGames: "lichess-user-games";
+  LichessUserPerf: "lichess-user-perf";
+  LichessUserRatingHistory: "lichess-user-rating-history";
+  LichessUserTournamentsCreated: "lichess-user-tournaments-created";
+  LichessUserTournamentsPlayed: "lichess-user-tournaments-played";
+  LichessUsersStatus: "lichess-users-status";
   LichessVersion: "lichess-version";
 }>;

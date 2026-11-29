@@ -42,13 +42,13 @@ class ClientTest {
     @AfterEach void stopServer() { if (server != null) server.stop(0); }
 
     @Test void platformCatalogIsAnExactAllowlistAndExposesDirectMethod() throws Exception {
-        assertEquals(11, Client.OPERATION_IDS.size());
-        assertEquals(List.of("lichess-cloud-eval", "lichess-enums", "lichess-puzzle", "lichess-puzzle-batch", "lichess-puzzle-daily", "lichess-puzzle-many", "lichess-puzzle-next", "lichess-puzzle-themes", "lichess-simuls", "lichess-tablebase", "lichess-version"), Client.OPERATION_IDS);
+        assertEquals(60, Client.OPERATION_IDS.size());
+        assertEquals(List.of("lichess-broadcast", "lichess-broadcast-pgn", "lichess-broadcast-player", "lichess-broadcast-players", "lichess-broadcast-round", "lichess-broadcast-round-pgn", "lichess-broadcast-teams", "lichess-broadcasts", "lichess-broadcasts-by-user", "lichess-broadcasts-search", "lichess-broadcasts-top", "lichess-cloud-eval", "lichess-crosstable", "lichess-enums", "lichess-fide-player", "lichess-fide-ratings", "lichess-fide-search", "lichess-game", "lichess-leaderboard", "lichess-leaderboards", "lichess-opening-masters", "lichess-player-autocomplete", "lichess-puzzle", "lichess-puzzle-batch", "lichess-puzzle-daily", "lichess-puzzle-many", "lichess-puzzle-next", "lichess-puzzle-themes", "lichess-simuls", "lichess-streamers", "lichess-studies", "lichess-study-chapter-pgn", "lichess-study-pgn", "lichess-swiss", "lichess-swiss-games", "lichess-swiss-results", "lichess-swiss-trf", "lichess-tablebase", "lichess-team", "lichess-team-arena", "lichess-team-swiss", "lichess-teams", "lichess-teams-search", "lichess-tournament", "lichess-tournament-games", "lichess-tournament-results", "lichess-tournament-teams", "lichess-tournaments", "lichess-tv-channels", "lichess-tv-games", "lichess-user", "lichess-user-activity", "lichess-user-current-game", "lichess-user-games", "lichess-user-perf", "lichess-user-rating-history", "lichess-user-tournaments-created", "lichess-user-tournaments-played", "lichess-users-status", "lichess-version"), Client.OPERATION_IDS);
         assertEquals(new java.util.TreeSet<>(Client.OPERATION_IDS), new java.util.TreeSet<>(Client.operations().keySet()));
         assertEquals(Client.OPERATION_IDS.size(), new Client("key").getOperationCount());
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             assertThrows(IllegalArgumentException.class, () -> client.request("instagram-search", Map.of()));
-            Object result = client.request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "value &/one")));
+            Object result = client.request("lichess-broadcast", Map.ofEntries(Map.entry("id", "value &/one")));
             assertInstanceOf(Map.class, result);
             assertEquals("test-key", seenKey.get());
             assertTrue(seenUri.get().startsWith("/api/v1/"));
@@ -59,7 +59,7 @@ class ClientTest {
 
     @Test void directMethodUsesTheSameOperationDispatch() throws Exception {
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
-            Object result = Client.class.getMethod("cloudEval", Map.class).invoke(client, Map.ofEntries(Map.entry("fen", "value &/one")));
+            Object result = Client.class.getMethod("broadcast", Map.class).invoke(client, Map.ofEntries(Map.entry("id", "value &/one")));
             assertInstanceOf(Map.class, result);
         }
     }
@@ -68,7 +68,7 @@ class ClientTest {
         contentType = "text/plain; charset=utf-8";
         body = "line one\nline two";
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
-            assertEquals("line one\nline two", client.request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "sample"))));
+            assertEquals("line one\nline two", client.request("lichess-broadcast", Map.ofEntries(Map.entry("id", "sample"))));
         }
     }
 
@@ -77,14 +77,14 @@ class ClientTest {
         body = "{\"code\":422,\"msg\":\"bad input\"}";
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             CrawloraException error = assertThrows(CrawloraException.class,
-                    () -> client.request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "value &/one"))));
+                    () -> client.request("lichess-broadcast", Map.ofEntries(Map.entry("id", "value &/one"))));
             assertEquals(422, error.statusCode());
             assertTrue(error.getMessage().contains("bad input"));
         }
         status = 200;
         delayMillis = 250;
         try (Client client = new Client("test-key", baseUrl, Duration.ofMillis(20))) {
-            assertThrows(CrawloraException.class, () -> client.request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "value &/one"))));
+            assertThrows(CrawloraException.class, () -> client.request("lichess-broadcast", Map.ofEntries(Map.entry("id", "value &/one"))));
         }
     }
 
@@ -92,6 +92,6 @@ class ClientTest {
         assertThrows(IllegalArgumentException.class, () -> new Client("key", baseUrl, Duration.ofSeconds(1)).request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "sample"), Map.entry("variant", "__invalid_java_test_enum__"))));
         Client client = new Client("key", baseUrl, Duration.ofSeconds(1));
         client.close();
-        assertThrows(IllegalStateException.class, () -> client.request("lichess-cloud-eval", Map.ofEntries(Map.entry("fen", "value &/one"))));
+        assertThrows(IllegalStateException.class, () -> client.request("lichess-broadcast", Map.ofEntries(Map.entry("id", "value &/one"))));
     }
 }

@@ -13,8 +13,8 @@ test("exports only this platform and exposes direct and grouped methods", async 
   const client = new LichessClient({ apiKey: "test-key", fetch: async () => json({ ok: true }) });
   assert.equal(operationCount, Object.keys(operations).length);
   assert.deepEqual(Object.keys(groups), ["lichess"]);
-  assert.equal(typeof client["cloudEval"], "function");
-  assert.equal(typeof client["lichess"]["cloudEval"], "function");
+  assert.equal(typeof client["broadcast"], "function");
+  assert.equal(typeof client["lichess"]["broadcast"], "function");
 });
 
 test("serializes required query/path values, adds API key and platform User-Agent", async () => {
@@ -23,10 +23,10 @@ test("serializes required query/path values, adds API key and platform User-Agen
     seen = { url: String(url), headers: init.headers };
     return json({ ok: true });
   } });
-  await client.request("lichess-cloud-eval", {"fen": "sample"});
-  assert.match(seen.url, /\/lichess\/cloud\-eval/);
+  await client.request("lichess-broadcast", {"id": "sample"});
+  assert.match(seen.url, /\/lichess\/broadcast/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-lichess-js/0.1.0");
+  assert.equal(seen.headers["user-agent"], "crawlora-lichess-js/0.2.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {
@@ -35,7 +35,7 @@ test("allows caller User-Agent override and response text mode", async () => {
     seen = init.headers;
     return new Response("caption text", { headers: { "content-type": "text/plain" } });
   } });
-  const result = await client.request("lichess-cloud-eval", {"fen": "sample"}, { responseType: "text" });
+  const result = await client.request("lichess-broadcast", {"id": "sample"}, { responseType: "text" });
   assert.equal(seen["user-agent"], "custom-agent");
   assert.equal(result, "caption text");
 
@@ -43,7 +43,7 @@ test("allows caller User-Agent override and response text mode", async () => {
   const autoClient = new LichessClient({ fetch: async () => new Response(rawFeed, {
     headers: { "content-type": "text/plain" }
   }) });
-  assert.equal(await autoClient.request("lichess-cloud-eval", {"fen": "sample"}), rawFeed);
+  assert.equal(await autoClient.request("lichess-broadcast", {"id": "sample"}), rawFeed);
 });
 
 test("maps API errors and retries server failures", async () => {
@@ -52,13 +52,13 @@ test("maps API errors and retries server failures", async () => {
     calls++;
     return calls === 1 ? json({ msg: "try again" }, 503) : json({ ok: true });
   } });
-  assert.deepEqual(await client.request("lichess-cloud-eval", {"fen": "sample"}), { ok: true });
+  assert.deepEqual(await client.request("lichess-broadcast", {"id": "sample"}), { ok: true });
   assert.equal(calls, 2);
 
   const bad = new LichessClient({ fetch: async () => json({ msg: "bad input" }, 400) });
-  await assert.rejects(bad.request("lichess-cloud-eval", {"fen": "sample"}), CrawloraClientError);
+  await assert.rejects(bad.request("lichess-broadcast", {"id": "sample"}), CrawloraClientError);
   const down = new LichessClient({ fetch: async () => json({ msg: "down" }, 503) });
-  await assert.rejects(down.request("lichess-cloud-eval", {"fen": "sample"}), CrawloraServerError);
+  await assert.rejects(down.request("lichess-broadcast", {"id": "sample"}), CrawloraServerError);
 });
 
 test("reports timeout and caller cancellation as network errors", async () => {
@@ -66,11 +66,11 @@ test("reports timeout and caller cancellation as network errors", async () => {
     signal.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
   });
   const timed = new LichessClient({ timeout: 5, fetch: hanging });
-  await assert.rejects(timed.request("lichess-cloud-eval", {"fen": "sample"}), CrawloraNetworkError);
+  await assert.rejects(timed.request("lichess-broadcast", {"id": "sample"}), CrawloraNetworkError);
 
   const controller = new AbortController();
   const aborted = new LichessClient({ fetch: hanging });
-  const pending = aborted.request("lichess-cloud-eval", {"fen": "sample"}, { signal: controller.signal });
+  const pending = aborted.request("lichess-broadcast", {"id": "sample"}, { signal: controller.signal });
   controller.abort();
   await assert.rejects(pending, CrawloraNetworkError);
 });

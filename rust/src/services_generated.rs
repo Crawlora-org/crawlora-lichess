@@ -21,6 +21,90 @@ impl Services {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastPgnParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
+    pub comments: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastPlayerParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "playerId", skip_serializing_if = "Option::is_none")]
+    pub player_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastPlayersParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastRoundParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastRoundPgnParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
+    pub comments: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastTeamsParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastsParams {
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+    #[serde(rename = "live", skip_serializing_if = "Option::is_none")]
+    pub live: Option<bool>,
+    #[serde(rename = "html", skip_serializing_if = "Option::is_none")]
+    pub html: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastsByUserParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastsSearchParams {
+    #[serde(rename = "q", skip_serializing_if = "Option::is_none")]
+    pub q: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessBroadcastsTopParams {
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct LichessCloudEvalParams {
     #[serde(rename = "fen", skip_serializing_if = "Option::is_none")]
     pub fen: Option<String>,
@@ -31,9 +115,107 @@ pub struct LichessCloudEvalParams {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessCrosstableParams {
+    #[serde(rename = "user1", skip_serializing_if = "Option::is_none")]
+    pub user1: Option<String>,
+    #[serde(rename = "user2", skip_serializing_if = "Option::is_none")]
+    pub user2: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct LichessEnumsParams {
     #[serde(skip)]
     _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessFidePlayerParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessFideRatingsParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessFideSearchParams {
+    #[serde(rename = "q", skip_serializing_if = "Option::is_none")]
+    pub q: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessGameParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "evals", skip_serializing_if = "Option::is_none")]
+    pub evals: Option<bool>,
+    #[serde(rename = "accuracy", skip_serializing_if = "Option::is_none")]
+    pub accuracy: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<bool>,
+    #[serde(rename = "literate", skip_serializing_if = "Option::is_none")]
+    pub literate: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessLeaderboardParams {
+    #[serde(rename = "perfType", skip_serializing_if = "Option::is_none")]
+    pub perf_type: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessLeaderboardsParams {
+    #[serde(skip)]
+    _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessOpeningMastersParams {
+    #[serde(rename = "fen", skip_serializing_if = "Option::is_none")]
+    pub fen: Option<String>,
+    #[serde(rename = "play", skip_serializing_if = "Option::is_none")]
+    pub play: Option<String>,
+    #[serde(rename = "since", skip_serializing_if = "Option::is_none")]
+    pub since: Option<String>,
+    #[serde(rename = "until", skip_serializing_if = "Option::is_none")]
+    pub until: Option<String>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<i64>,
+    #[serde(rename = "topGames", skip_serializing_if = "Option::is_none")]
+    pub top_games: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessPlayerAutocompleteParams {
+    #[serde(rename = "term", skip_serializing_if = "Option::is_none")]
+    pub term: Option<String>,
+    #[serde(rename = "object", skip_serializing_if = "Option::is_none")]
+    pub object: Option<bool>,
+    #[serde(rename = "names", skip_serializing_if = "Option::is_none")]
+    pub names: Option<bool>,
+    #[serde(rename = "team", skip_serializing_if = "Option::is_none")]
+    pub team: Option<String>,
+    #[serde(rename = "tour", skip_serializing_if = "Option::is_none")]
+    pub tour: Option<String>,
+    #[serde(rename = "swiss", skip_serializing_if = "Option::is_none")]
+    pub swiss: Option<String>,
+    #[serde(rename = "teacher", skip_serializing_if = "Option::is_none")]
+    pub teacher: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -89,6 +271,96 @@ pub struct LichessSimulsParams {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessStreamersParams {
+    #[serde(skip)]
+    _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessStudiesParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "topics", skip_serializing_if = "Option::is_none")]
+    pub topics: Option<bool>,
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessStudyChapterPgnParams {
+    #[serde(rename = "studyId", skip_serializing_if = "Option::is_none")]
+    pub study_id: Option<String>,
+    #[serde(rename = "chapterId", skip_serializing_if = "Option::is_none")]
+    pub chapter_id: Option<String>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
+    pub comments: Option<bool>,
+    #[serde(rename = "variations", skip_serializing_if = "Option::is_none")]
+    pub variations: Option<bool>,
+    #[serde(rename = "orientation", skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessStudyPgnParams {
+    #[serde(rename = "studyId", skip_serializing_if = "Option::is_none")]
+    pub study_id: Option<String>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "comments", skip_serializing_if = "Option::is_none")]
+    pub comments: Option<bool>,
+    #[serde(rename = "variations", skip_serializing_if = "Option::is_none")]
+    pub variations: Option<bool>,
+    #[serde(rename = "orientation", skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessSwissParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessSwissGamesParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "player", skip_serializing_if = "Option::is_none")]
+    pub player: Option<String>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "evals", skip_serializing_if = "Option::is_none")]
+    pub evals: Option<bool>,
+    #[serde(rename = "accuracy", skip_serializing_if = "Option::is_none")]
+    pub accuracy: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessSwissResultsParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessSwissTrfParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct LichessTablebaseParams {
     #[serde(rename = "variant", skip_serializing_if = "Option::is_none")]
     pub variant: Option<String>,
@@ -96,6 +368,268 @@ pub struct LichessTablebaseParams {
     pub fen: Option<String>,
     #[serde(rename = "dtc", skip_serializing_if = "Option::is_none")]
     pub dtc: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTeamParams {
+    #[serde(rename = "teamId", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTeamArenaParams {
+    #[serde(rename = "teamId", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<String>,
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTeamSwissParams {
+    #[serde(rename = "teamId", skip_serializing_if = "Option::is_none")]
+    pub team_id: Option<String>,
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTeamsParams {
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTeamsSearchParams {
+    #[serde(rename = "q", skip_serializing_if = "Option::is_none")]
+    pub q: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTournamentParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTournamentGamesParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "player", skip_serializing_if = "Option::is_none")]
+    pub player: Option<String>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "evals", skip_serializing_if = "Option::is_none")]
+    pub evals: Option<bool>,
+    #[serde(rename = "accuracy", skip_serializing_if = "Option::is_none")]
+    pub accuracy: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTournamentResultsParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+    #[serde(rename = "sheet", skip_serializing_if = "Option::is_none")]
+    pub sheet: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTournamentTeamsParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTournamentsParams {
+    #[serde(skip)]
+    _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTvChannelsParams {
+    #[serde(skip)]
+    _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessTvGamesParams {
+    #[serde(rename = "channel", skip_serializing_if = "Option::is_none")]
+    pub channel: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "trophies", skip_serializing_if = "Option::is_none")]
+    pub trophies: Option<bool>,
+    #[serde(rename = "profile", skip_serializing_if = "Option::is_none")]
+    pub profile: Option<bool>,
+    #[serde(rename = "rank", skip_serializing_if = "Option::is_none")]
+    pub rank: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserActivityParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserCurrentGameParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "evals", skip_serializing_if = "Option::is_none")]
+    pub evals: Option<bool>,
+    #[serde(rename = "accuracy", skip_serializing_if = "Option::is_none")]
+    pub accuracy: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<bool>,
+    #[serde(rename = "literate", skip_serializing_if = "Option::is_none")]
+    pub literate: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserGamesParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<i64>,
+    #[serde(rename = "since", skip_serializing_if = "Option::is_none")]
+    pub since: Option<i64>,
+    #[serde(rename = "until", skip_serializing_if = "Option::is_none")]
+    pub until: Option<i64>,
+    #[serde(rename = "vs", skip_serializing_if = "Option::is_none")]
+    pub vs: Option<String>,
+    #[serde(rename = "rated", skip_serializing_if = "Option::is_none")]
+    pub rated: Option<bool>,
+    #[serde(rename = "perfType", skip_serializing_if = "Option::is_none")]
+    pub perf_type: Option<String>,
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+    #[serde(rename = "analysed", skip_serializing_if = "Option::is_none")]
+    pub analysed: Option<bool>,
+    #[serde(rename = "moves", skip_serializing_if = "Option::is_none")]
+    pub moves: Option<bool>,
+    #[serde(rename = "pgnInJson", skip_serializing_if = "Option::is_none")]
+    pub pgn_in_json: Option<bool>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<bool>,
+    #[serde(rename = "clocks", skip_serializing_if = "Option::is_none")]
+    pub clocks: Option<bool>,
+    #[serde(rename = "evals", skip_serializing_if = "Option::is_none")]
+    pub evals: Option<bool>,
+    #[serde(rename = "accuracy", skip_serializing_if = "Option::is_none")]
+    pub accuracy: Option<bool>,
+    #[serde(rename = "opening", skip_serializing_if = "Option::is_none")]
+    pub opening: Option<bool>,
+    #[serde(rename = "division", skip_serializing_if = "Option::is_none")]
+    pub division: Option<bool>,
+    #[serde(rename = "ongoing", skip_serializing_if = "Option::is_none")]
+    pub ongoing: Option<bool>,
+    #[serde(rename = "finished", skip_serializing_if = "Option::is_none")]
+    pub finished: Option<bool>,
+    #[serde(rename = "literate", skip_serializing_if = "Option::is_none")]
+    pub literate: Option<bool>,
+    #[serde(rename = "lastFen", skip_serializing_if = "Option::is_none")]
+    pub last_fen: Option<bool>,
+    #[serde(rename = "sort", skip_serializing_if = "Option::is_none")]
+    pub sort: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserPerfParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "perf", skip_serializing_if = "Option::is_none")]
+    pub perf: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserRatingHistoryParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserTournamentsCreatedParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUserTournamentsPlayedParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+    #[serde(rename = "nb", skip_serializing_if = "Option::is_none")]
+    pub nb: Option<i64>,
+    #[serde(rename = "performance", skip_serializing_if = "Option::is_none")]
+    pub performance: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct LichessUsersStatusParams {
+    #[serde(rename = "ids", skip_serializing_if = "Option::is_none")]
+    pub ids: Option<String>,
+    #[serde(rename = "withSignal", skip_serializing_if = "Option::is_none")]
+    pub with_signal: Option<bool>,
+    #[serde(rename = "withGameIds", skip_serializing_if = "Option::is_none")]
+    pub with_game_ids: Option<bool>,
+    #[serde(rename = "withGameMetas", skip_serializing_if = "Option::is_none")]
+    pub with_game_metas: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -110,15 +644,213 @@ pub struct LichessApi {
 }
 
 impl LichessApi {
+    pub async fn broadcast(&self, params: LichessBroadcastParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-broadcast", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn broadcast_pgn(
+        &self,
+        params: LichessBroadcastPgnParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-broadcast-pgn", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn broadcast_player(
+        &self,
+        params: LichessBroadcastPlayerParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcast-player",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcast_players(
+        &self,
+        params: LichessBroadcastPlayersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcast-players",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcast_round(
+        &self,
+        params: LichessBroadcastRoundParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcast-round",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcast_round_pgn(
+        &self,
+        params: LichessBroadcastRoundPgnParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcast-round-pgn",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcast_teams(
+        &self,
+        params: LichessBroadcastTeamsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcast-teams",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcasts(&self, params: LichessBroadcastsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-broadcasts", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn broadcasts_by_user(
+        &self,
+        params: LichessBroadcastsByUserParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcasts-by-user",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcasts_search(
+        &self,
+        params: LichessBroadcastsSearchParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-broadcasts-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn broadcasts_top(
+        &self,
+        params: LichessBroadcastsTopParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-broadcasts-top", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn cloud_eval(&self, params: LichessCloudEvalParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("lichess-cloud-eval", &params, RequestOptions::default())
             .await
     }
 
+    pub async fn crosstable(&self, params: LichessCrosstableParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-crosstable", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn enums(&self, params: LichessEnumsParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("lichess-enums", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn fide_player(&self, params: LichessFidePlayerParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-fide-player", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn fide_ratings(
+        &self,
+        params: LichessFideRatingsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-fide-ratings", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn fide_search(&self, params: LichessFideSearchParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-fide-search", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn game(&self, params: LichessGameParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-game", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn leaderboard(
+        &self,
+        params: LichessLeaderboardParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-leaderboard", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn leaderboards(
+        &self,
+        params: LichessLeaderboardsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-leaderboards", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn opening_masters(
+        &self,
+        params: LichessOpeningMastersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-opening-masters",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn player_autocomplete(
+        &self,
+        params: LichessPlayerAutocompleteParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-player-autocomplete",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -173,9 +905,254 @@ impl LichessApi {
             .await
     }
 
+    pub async fn streamers(&self, params: LichessStreamersParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-streamers", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn studies(&self, params: LichessStudiesParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-studies", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn study_chapter_pgn(
+        &self,
+        params: LichessStudyChapterPgnParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-study-chapter-pgn",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn study_pgn(&self, params: LichessStudyPgnParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-study-pgn", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn swiss(&self, params: LichessSwissParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-swiss", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn swiss_games(&self, params: LichessSwissGamesParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-swiss-games", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn swiss_results(
+        &self,
+        params: LichessSwissResultsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-swiss-results", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn swiss_trf(&self, params: LichessSwissTrfParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-swiss-trf", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn tablebase(&self, params: LichessTablebaseParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("lichess-tablebase", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn team(&self, params: LichessTeamParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-team", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn team_arena(&self, params: LichessTeamArenaParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-team-arena", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn team_swiss(&self, params: LichessTeamSwissParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-team-swiss", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn teams(&self, params: LichessTeamsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-teams", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn teams_search(
+        &self,
+        params: LichessTeamsSearchParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-teams-search", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn tournament(&self, params: LichessTournamentParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-tournament", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn tournament_games(
+        &self,
+        params: LichessTournamentGamesParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-tournament-games",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn tournament_results(
+        &self,
+        params: LichessTournamentResultsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-tournament-results",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn tournament_teams(
+        &self,
+        params: LichessTournamentTeamsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-tournament-teams",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn tournaments(
+        &self,
+        params: LichessTournamentsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-tournaments", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn tv_channels(&self, params: LichessTvChannelsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-tv-channels", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn tv_games(&self, params: LichessTvGamesParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-tv-games", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user(&self, params: LichessUserParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-user", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user_activity(
+        &self,
+        params: LichessUserActivityParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-user-activity", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user_current_game(
+        &self,
+        params: LichessUserCurrentGameParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-user-current-game",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn user_games(&self, params: LichessUserGamesParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-user-games", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user_perf(&self, params: LichessUserPerfParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-user-perf", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user_rating_history(
+        &self,
+        params: LichessUserRatingHistoryParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-user-rating-history",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn user_tournaments_created(
+        &self,
+        params: LichessUserTournamentsCreatedParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-user-tournaments-created",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn user_tournaments_played(
+        &self,
+        params: LichessUserTournamentsPlayedParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "lichess-user-tournaments-played",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn users_status(
+        &self,
+        params: LichessUsersStatusParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("lichess-users-status", &params, RequestOptions::default())
             .await
     }
 

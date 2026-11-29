@@ -1,6 +1,6 @@
 {
   "name": "crawlora/lichess",
-  "description": "Crawlora Lichess API client with 11 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
+  "description": "Crawlora Lichess API client with 60 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
   "keywords": [
     "crawlora",
     "api-client",

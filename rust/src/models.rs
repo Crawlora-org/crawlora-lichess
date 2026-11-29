@@ -16,6 +16,18 @@ pub struct ModelAppResponse {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelLichessEnumRange {
+    #[serde(rename = "default", default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<i64>,
+    #[serde(rename = "maximum", default, skip_serializing_if = "Option::is_none")]
+    pub maximum: Option<i64>,
+    #[serde(rename = "minimum", default, skip_serializing_if = "Option::is_none")]
+    pub minimum: Option<i64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLichessEnumsResponse {
     #[serde(
         rename = "cloud_evaluation_default_variant",
@@ -29,6 +41,12 @@ pub struct ModelLichessEnumsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub cloud_evaluation_variants: Option<Vec<String>>,
+    #[serde(
+        rename = "leaderboard_perf_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub leaderboard_perf_types: Option<Vec<String>>,
     #[serde(
         rename = "puzzle_angle",
         default,
@@ -53,6 +71,8 @@ pub struct ModelLichessEnumsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub puzzle_difficulties: Option<Vec<String>>,
+    #[serde(rename = "ranges", default, skip_serializing_if = "Option::is_none")]
+    pub ranges: Option<std::collections::BTreeMap<String, ModelLichessEnumRange>>,
     #[serde(
         rename = "standard_dtc",
         default,
@@ -60,11 +80,63 @@ pub struct ModelLichessEnumsResponse {
     )]
     pub standard_dtc: Option<Vec<String>>,
     #[serde(
+        rename = "swiss_statuses",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub swiss_statuses: Option<Vec<String>>,
+    #[serde(
         rename = "tablebase_variants",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub tablebase_variants: Option<Vec<String>>,
+    #[serde(
+        rename = "tournament_statuses",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tournament_statuses: Option<Vec<String>>,
+    #[serde(
+        rename = "tv_channels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tv_channels: Option<Vec<String>>,
+    #[serde(
+        rename = "user_game_colors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_game_colors: Option<Vec<String>>,
+    #[serde(
+        rename = "user_game_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_game_sorts: Option<Vec<String>>,
+    #[serde(
+        rename = "user_perf_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_perf_types: Option<Vec<String>>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelLichessPgnresponse {
+    #[serde(rename = "games", default, skip_serializing_if = "Option::is_none")]
+    pub games: Option<i64>,
+    #[serde(rename = "pgn", default, skip_serializing_if = "Option::is_none")]
+    pub pgn: Option<String>,
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -103,6 +175,22 @@ pub struct ModelLichessServerVersionResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_url: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelLichessTextResponse {
+    #[serde(rename = "lines", default, skip_serializing_if = "Option::is_none")]
+    pub lines: Option<i64>,
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_url: Option<String>,
+    #[serde(rename = "text", default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
