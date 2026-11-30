@@ -9,7 +9,7 @@ import {
 
 export class LichessClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-lichess-js/0.2.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-lichess-js/0.3.0" });
     this["broadcast"] = (...args) => this.request("lichess-broadcast", ...args);
     this["broadcastPgn"] = (...args) => this.request("lichess-broadcast-pgn", ...args);
     this["broadcastPlayer"] = (...args) => this.request("lichess-broadcast-player", ...args);
@@ -82,5 +82,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 export default LichessClient;

@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = LichessClient
 AsyncClient = AsyncLichessClient
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 DISPLAY_NAME = 'Lichess'
 PLATFORM = 'lichess'
-CONTRACT_REVISION = 'sha256:6795a922e87db82a6b2de23fbf463765b7063fa071085ed6a2dad99bb1c18c3f'
+CONTRACT_REVISION = 'sha256:720f411372d9e033419e2cb35c4ae507b28059a45005f444644d46c721fadd89'
 
 __all__ = [
     "LichessClient", "AsyncLichessClient", "Client", "AsyncClient",

@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted Lichess API. Access 60 API endp
 - Python: [`crawlora-lichess`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-lichess`](go.mod)
 - Ruby: [`crawlora-lichess`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-lichess:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-lichess:0.3.0`](java/README.md)
 - PHP: [`crawlora/lichess`](php/README.md)
 - Rust: [`crawlora-lichess`](rust/README.md)
 

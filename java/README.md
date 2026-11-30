@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted Lichess API. It exposes 60 endpoi
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-lichess</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 

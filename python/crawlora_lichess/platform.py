@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class LichessClient(CrawloraClient):
     """Synchronous Lichess API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-lichess-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-lichess-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     def broadcast(self, **params: Any) -> Any:
@@ -373,7 +373,7 @@ class LichessClient(CrawloraClient):
 class AsyncLichessClient(AsyncCrawloraClient):
     """Asynchronous Lichess API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-lichess-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-lichess-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     async def broadcast(self, **params: Any) -> Any:

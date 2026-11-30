@@ -2,11 +2,11 @@
   "api_path_prefix": "/lichess/",
   "async_class_name": "AsyncLichessClient",
   "class_name": "LichessClient",
-  "contract_revision": "sha256:6795a922e87db82a6b2de23fbf463765b7063fa071085ed6a2dad99bb1c18c3f",
+  "contract_revision": "sha256:720f411372d9e033419e2cb35c4ae507b28059a45005f444644d46c721fadd89",
   "display_name": "Lichess",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-lichess",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "lichess",
   "java_description": "Java client for Crawlora's hosted Lichess API, with puzzles, tablebases, tournaments, cloud evaluations, and public event listings. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-lichess",
@@ -18,6 +18,13 @@
   "platform": "lichess",
   "python_name": "crawlora-lichess",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: lichess-broadcast, lichess-broadcast-pgn, lichess-broadcast-player, lichess-broadcast-players, lichess-broadcast-round, lichess-broadcast-round-pgn, lichess-broadcast-teams, lichess-broadcasts-by-user, lichess-broadcasts-search, lichess-crosstable, lichess-fide-player, lichess-fide-ratings, lichess-fide-search, lichess-game, lichess-leaderboard, lichess-player-autocomplete, lichess-puzzle, lichess-puzzle-batch, lichess-puzzle-many, lichess-studies, lichess-study-chapter-pgn, lichess-study-pgn, lichess-swiss, lichess-swiss-games, lichess-swiss-results, lichess-swiss-trf, lichess-team, lichess-team-arena, lichess-team-swiss, lichess-teams-search, lichess-tournament, lichess-tournament-games, lichess-tournament-results, lichess-tournament-teams, lichess-tv-games, lichess-user, lichess-user-activity, lichess-user-current-game, lichess-user-games, lichess-user-perf, lichess-user-rating-history, lichess-user-tournaments-created, lichess-user-tournaments-played, lichess-users-status."
+      ],
+      "date": "2026-11-30",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Added operations: lichess-broadcast, lichess-broadcast-pgn, lichess-broadcast-player, lichess-broadcast-players, lichess-broadcast-round, lichess-broadcast-round-pgn, lichess-broadcast-teams, lichess-broadcasts, lichess-broadcasts-by-user, lichess-broadcasts-search, lichess-broadcasts-top, lichess-crosstable, lichess-fide-player, lichess-fide-ratings, lichess-fide-search, lichess-game, lichess-leaderboard, lichess-leaderboards, lichess-opening-masters, lichess-player-autocomplete, lichess-streamers, lichess-studies, lichess-study-chapter-pgn, lichess-study-pgn, lichess-swiss, lichess-swiss-games, lichess-swiss-results, lichess-swiss-trf, lichess-team, lichess-team-arena, lichess-team-swiss, lichess-teams, lichess-teams-search, lichess-tournament, lichess-tournament-games, lichess-tournament-results, lichess-tournament-teams, lichess-tournaments, lichess-tv-channels, lichess-tv-games, lichess-user, lichess-user-activity, lichess-user-current-game, lichess-user-games, lichess-user-perf, lichess-user-rating-history, lichess-user-tournaments-created, lichess-user-tournaments-played, lichess-users-status.",
@@ -39,6 +46,6 @@
   "ruby_gem_name": "crawlora-lichess",
   "rust_crate_name": "crawlora-lichess",
   "rust_module_name": "crawlora_lichess",
-  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
-  "version": "0.2.0"
+  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
+  "version": "0.3.0"
 }

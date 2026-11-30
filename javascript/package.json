@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/lichess",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Crawlora Lichess API client with 60 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=lichess-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-lichess/issues" },

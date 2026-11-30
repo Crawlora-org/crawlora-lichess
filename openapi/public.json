@@ -237,7 +237,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "2E2GEqyC"
           }
         ],
         "produces": [
@@ -311,7 +312,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "1V1OT8Fs"
           },
           {
             "description": "Include [%clk] clock comments; source default true",
@@ -397,14 +399,16 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "2E2GEqyC"
           },
           {
             "description": "Player ID within the broadcast: the FIDE ID, or the name when the player has none",
             "in": "query",
             "name": "playerId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "2801914"
           }
         ],
         "produces": [
@@ -478,7 +482,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "2E2GEqyC"
           }
         ],
         "produces": [
@@ -552,7 +557,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "oDhMWn1x"
           }
         ],
         "produces": [
@@ -626,7 +632,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "oDhMWn1x"
           },
           {
             "description": "Include clock comments; source default true",
@@ -712,7 +719,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "MyBFv3Ha"
           }
         ],
         "produces": [
@@ -865,7 +873,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "lichess"
           },
           {
             "description": "Source page 1 through 20; default 1",
@@ -945,7 +954,8 @@
             "in": "query",
             "name": "q",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "london"
           },
           {
             "description": "Source page 1 through 20; default 1",
@@ -1191,14 +1201,16 @@
             "in": "query",
             "name": "user1",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Second Lichess username",
             "in": "query",
             "name": "user2",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "marshleo"
           }
         ],
         "produces": [
@@ -1313,7 +1325,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "integer"
+            "type": "integer",
+            "x-example": 1503014
           }
         ],
         "produces": [
@@ -1387,7 +1400,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "integer"
+            "type": "integer",
+            "x-example": 1503014
           }
         ],
         "produces": [
@@ -1461,7 +1475,8 @@
             "in": "query",
             "name": "q",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "carlsen"
           }
         ],
         "produces": [
@@ -1535,7 +1550,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "RZ00gFaJ"
           },
           {
             "description": "Include the moves; source default true",
@@ -1678,14 +1694,16 @@
             "in": "query",
             "name": "perfType",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "blitz"
           },
           {
             "description": "Number of players 1 through 100",
             "in": "query",
             "name": "nb",
             "required": true,
-            "type": "integer"
+            "type": "integer",
+            "x-example": 10
           }
         ],
         "produces": [
@@ -1909,7 +1927,8 @@
             "in": "query",
             "name": "term",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thib"
           },
           {
             "description": "Return an object with matching user records instead of usernames; source default false",
@@ -2013,7 +2032,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "qbMtk"
           }
         ],
         "produces": [
@@ -2087,7 +2107,8 @@
             "in": "query",
             "name": "angle",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "mix"
           },
           {
             "description": "Optional source difficulty",
@@ -2225,7 +2246,8 @@
             "in": "query",
             "name": "ids",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "qbMtk"
           }
         ],
         "produces": [
@@ -2530,7 +2552,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Include each study's topics; source default false",
@@ -2616,14 +2639,16 @@
             "in": "query",
             "name": "studyId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "1wzY0YmD"
           },
           {
             "description": "Eight-character chapter ID",
             "in": "query",
             "name": "chapterId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "oOEEUJjV"
           },
           {
             "description": "Include [%clk] clock comments; source default true",
@@ -2721,7 +2746,8 @@
             "in": "query",
             "name": "studyId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "1wzY0YmD"
           },
           {
             "description": "Include [%clk] clock comments; source default true",
@@ -2819,7 +2845,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "pGqiVKQx"
           }
         ],
         "produces": [
@@ -2893,14 +2920,16 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "pGqiVKQx"
           },
           {
             "description": "Lichess username whose games are returned",
             "in": "query",
             "name": "player",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "cherry-on-top"
           },
           {
             "description": "Include the moves; source default true",
@@ -3022,7 +3051,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "pGqiVKQx"
           },
           {
             "description": "Number of ranked players, 1 through 200; default 100",
@@ -3102,7 +3132,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "pGqiVKQx"
           }
         ],
         "produces": [
@@ -3275,7 +3306,8 @@
             "in": "query",
             "name": "teamId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "lichess-swiss"
           }
         ],
         "produces": [
@@ -3349,7 +3381,8 @@
             "in": "query",
             "name": "teamId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "zhigalko_sergei-fan-club"
           },
           {
             "description": "Number of tournaments, 1 through 100; default 100",
@@ -3452,7 +3485,8 @@
             "in": "query",
             "name": "teamId",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "lichess-swiss"
           },
           {
             "description": "Number of tournaments 1 through 100; default 100",
@@ -3622,7 +3656,8 @@
             "in": "query",
             "name": "q",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "chess"
           },
           {
             "description": "Source page 1 through 40; default 1. Lichess rejects deeper pages as too old.",
@@ -3702,7 +3737,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "LlQ3wP4M"
           },
           {
             "description": "Standings page 1 through 200; default 1",
@@ -3782,14 +3818,16 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "LlQ3wP4M"
           },
           {
             "description": "Lichess username whose games are returned",
             "in": "query",
             "name": "player",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "Yathevenc"
           },
           {
             "description": "Include the moves; source default true",
@@ -3911,7 +3949,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "LlQ3wP4M"
           },
           {
             "description": "Number of ranked players 1 through 200; default 100",
@@ -3997,7 +4036,8 @@
             "in": "query",
             "name": "id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "7QhZeVaC"
           }
         ],
         "produces": [
@@ -4195,7 +4235,8 @@
             "in": "query",
             "name": "channel",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "blitz"
           },
           {
             "description": "Number of games, 1 through 30; default 10",
@@ -4299,7 +4340,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Include trophies; source default false",
@@ -4391,7 +4433,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           }
         ],
         "produces": [
@@ -4465,7 +4508,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Include the moves; source default true",
@@ -4593,7 +4637,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Number of games, 1 through 100; default 20",
@@ -4817,7 +4862,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Perf type",
@@ -4840,7 +4886,8 @@
             "in": "query",
             "name": "perf",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "blitz"
           }
         ],
         "produces": [
@@ -4914,7 +4961,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           }
         ],
         "produces": [
@@ -4988,7 +5036,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Number of tournaments, 1 through 100; default 20",
@@ -5079,7 +5128,8 @@
             "in": "query",
             "name": "username",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault"
           },
           {
             "description": "Number of tournaments, 1 through 100; default 20",
@@ -5165,7 +5215,8 @@
             "in": "query",
             "name": "ids",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "thibault,DrNykterstein"
           },
           {
             "description": "Also return the network signal 1 to 4; source default false",
