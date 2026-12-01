@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/lichess",
   "version": "0.3.0",
-  "description": "Crawlora Lichess API client with 60 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Lichess API. Access puzzles, tablebases, tournaments, cloud evaluations, and public event listings.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=lichess-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-lichess/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "lichess", "lichess-api", "lichess-scraper", "lichess-data", "lichess-puzzles", "lichess-tablebases", "lichess-tournaments", "lichess-cloud-evaluations", "lichess-public-event-listings"],

@@ -8,7 +8,7 @@
   <version>0.3.0</version>
   <packaging>jar</packaging>
   <name>Crawlora Lichess Java Client</name>
-  <description>Java client for Crawlora's hosted Lichess API, with puzzles, tablebases, tournaments, cloud evaluations, and public event listings. Requires a Crawlora API key.</description>
+  <description>Java client for Crawlora's hosted Lichess API. Access puzzles, tablebases, tournaments, cloud evaluations, and public event listings. Requires a Crawlora API key.</description>
   <url>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=lichess-java-homepage</url>
   <licenses><license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url><distribution>repo</distribution></license></licenses>
   <developers><developer><name>Crawlora</name><organization>Crawlora</organization><organizationUrl>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=lichess-java-organization-homepage</organizationUrl></developer></developers>

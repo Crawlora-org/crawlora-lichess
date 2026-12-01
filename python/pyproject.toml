@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-lichess"
 version = "0.3.0"
-description = "Crawlora Lichess API client with 60 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings"
+description = "Python client for Crawlora's hosted Lichess API. Access puzzles, tablebases, tournaments, cloud evaluations, and public event listings."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "lichess", "lichess-api", "lichess-scraper", "lichess-data", "lichess-puzzles", "lichess-tablebases", "lichess-tournaments", "lichess-cloud-evaluations", "lichess-public-event-listings"]
 requires-python = ">=3.10"
