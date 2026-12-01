@@ -1,6 +1,6 @@
 {
   "name": "crawlora/lichess",
-  "description": "Crawlora Lichess API client with 60 endpoints for puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
+  "description": "PHP client for Crawlora's hosted Lichess API. Access puzzles, tablebases, tournaments, cloud evaluations, and public event listings.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -40,6 +40,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=lichess-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-lichess",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=lichess-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-lichess/blob/main/php/README.md"
   }
 }
